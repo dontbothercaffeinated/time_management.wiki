@@ -1,0 +1,31 @@
+The core functionality of the algorithm depends on a concept from Statistics called 
+
+## Z-Scores: Comparing Two Data Points, based in different units, Together.
+
+Z-scores are an ideal method for comparing two data points measured in different units because they normalize the values relative to their respective distributions. By expressing each data point in terms of how many standard deviations it is from its mean, z-scores eliminate the influence of differing units and scales. This allows for a direct and meaningful comparison, highlighting which value is more extreme within its own context.
+
+## Why our algorithm matters
+
+When ranking assignments, our algorithm considers two different metrics: minutes until the due date and total minutes worked. Although both are measured in minutes, they represent fundamentally different dimensions of the data—time remaining reflects urgency, while time worked reflects effort. To combine these metrics meaningfully, we use z-scores, which measure the relative extremeness of each value within its respective category. By converting both metrics to z-scores, we standardize them, removing scale and unit dependencies. This allows us to mathematically combine the z-scores for minutes until due and minutes worked, producing a ranking that meaningfully reflects both urgency and effort relative to all other assignments.
+
+If we were to rank assignments by directly combining the raw minutes stored in the database, we would encounter several problems. Since the two metrics exist on different scales, the resulting values would heavily skew towards whichever metric has a naturally higher magnitude or variance. For example, if the minutes until due date are typically in the thousands and minutes worked are in the hundreds, the due date metric would dominate, rendering the contribution of effort negligible. This imbalance would lead to rankings that fail to capture the true priority of assignments.
+
+By using z-scores, our strategy ensures a fair and unbiased comparison of the two metrics, regardless of their original scale. The z-scores reflect how extreme each value is relative to the other assignments, allowing us to combine them into a single priority score that balances urgency and effort effectively. This approach provides a superior ranking system that is robust, meaningful, and ensures each metric contributes appropriately to the final ranking.
+
+## How we use the algorithm
+
+Our algorithm ranks assignments from greatest to least priority by combining z-scores for two critical metrics: minutes until the due date and total minutes worked. Assignments with a lower z-score for minutes until due (indicating high urgency) and a higher z-score for total minutes worked (indicating low effort so far) are prioritized. By summing these standardized scores, we derive a composite ranking score for each assignment. The result is an ordered list where the most critical assignments—those requiring the most immediate attention—are ranked at the top. This ranking encourages users to focus on tasks that are both urgent and under-worked.
+
+For example, consider an educational context where assignments are for different courses, such as "Mathematics," "English," and "Science." Suppose the Mathematics assignment is due in 2 days with only 30 minutes logged, the English assignment is due in 5 days with 120 minutes logged, and the Science assignment is due in 1 day with 60 minutes logged. Without standardization, these metrics are difficult to compare. However, using z-scores for time left and time worked, the algorithm normalizes these values relative to other assignments in the database. This ensures that the rankings logically reflect the most important assignment to work on at any given moment, balancing urgency and effort.
+
+The result of this process is a system that ensures users log time on tasks that require the most attention, unless they deliberately choose otherwise. By focusing on the highest-priority tasks, users effectively manage their workload, addressing the most critical needs at the right time. This intelligent ranking provides structure and eliminates guesswork, helping users achieve better outcomes with minimal effort.
+
+## How we add precision to our base algorithm to empower users with specific use cases
+
+Our base algorithm depends on a due date and total time logged on a task. For now, we find these variables constant with all use cases. If we're wrong in our assumption, please, contact us.
+
+Every use-case can benefit from additional variables in the ranking algorithm. For example, the higher education use case can benefit from a variable expressing course syllabus grade values for each assignment. In a corporate setting, revenue can be attached to each project (assignment.) When incorporated into the algorithm, these additional case-specific variables provide added precision in the priority ranking algorithm.
+
+Our roadmap has us constantly working on our core algorithm for our higher education use case. We plan on releasing a broader application in the future, allowing for the implementation of custom variables. This application will also move past the higher education branding allowing users to apply the solution to their use case without confusion.
+
+In the meantime, you can contact us if (a) you would like help adapting our basic use case to your complex needs (b) would like to talk about our algorithm to make your own implementation.
