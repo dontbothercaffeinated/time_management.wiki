@@ -33,3 +33,53 @@ Our roadmap has us constantly working on our core algorithm for our higher educa
 In the meantime, you can contact us if (a) you would like help adapting our basic use case to your complex needs (b) would like to talk about our algorithm to make your own implementation.
 
 # Detailed Breakdown
+
+This algorithm is designed to calculate and rank the priority of assignments based on two key data points: due dates and logged time worked, both expressed in seconds. The algorithm uses z-scores to normalize the data and determine priority, where more negative values indicate higher priority. The steps and rationale for calculating the final priority score are outlined as follows:
+
+## 1. Understanding the Variables
+
+- **Due Date (Total seconds until due date):** This represents how much time is left before the assignment is due. The earlier the due date, the more negative its z-score, indicating higher urgency.
+- **Logged Time Worked (Total seconds worked):** This reflects the time already spent working on an assignment. If the logged time is short relative to the expected time, its z-score will be more negative, signaling the need for more attention to the task.
+
+Both the due date and logged time worked are converted to z-scores using the standard formula for z-score calculation:
+
+![image](https://github.com/user-attachments/assets/166daee0-910d-4a4c-a9f5-fd2a7e052ac8)
+
+where 𝑋 is the value (e.g., seconds until due date or seconds worked), 𝜇 is the mean, and 𝜎 is the standard deviation of the data set. Z-scores normalize these values across all assignments, enabling comparison.
+
+## 2. Handling the Directionality of Z-Scores
+
+Since the algorithm ranks assignments based on priority, more negative z-scores indicate higher priority. This is true for both due date and logged time worked.
+
+- **Due Date:** A more negative z-score means the assignment is closer to its due date, implying higher urgency.
+- **Logged Time Worked:** A more negative z-score means that the assignment has relatively less time worked on it, indicating that more effort is required.
+
+When additional variables are introduced (e.g., assignment complexity, resource availability), users must confirm whether the original z-scores need to be inversed. If not inversed, the more negative the z-score, the higher the priority.
+
+## 3. Priority Score Calculation
+
+The priority score for an assignment is calculated by aggregating the z-scores of each variable (e.g., due date, time worked) in a cumulative manner. The steps are as follows:
+
+1. Start with the first z-score (due date or logged time worked).
+2. Add the next z-score in sequence, updating the priority score each time.
+3. Repeat until all relevant z-scores have been added. The final sum represents the total priority score for the assignment.
+
+The cumulative priority score is thus the summation of the z-scores for each assignment variable, indicating the relative urgency and effort required. A more negative priority score means the assignment requires higher priority.
+
+## 4. Snapshot and Time Allocation
+
+To manage the distribution of work over time, snapshots of the priority scores are taken at regular intervals, such as every minute. This allows the system to adjust the allocation of work time based on current priority.
+
+The frequency of these snapshots depends on the average rate of change in the assignment priority scores. For example, if a student typically works on a task for 25 minutes, a minute-by-minute snapshot frequency might be excessive. However, this default frequency ensures responsiveness for scenarios with faster-changing priorities.
+
+- **Time Proportionality:** At each snapshot, the total available time (e.g., one minute) is divided proportionally among assignments based on their relative priority scores. Assignments with more negative priority scores will receive a larger share of time in the next snapshot.
+
+## 5. Future Implementations
+
+Future updates may introduce more frequent updates to the snapshots (e.g., less than a minute) for use cases where tasks or assignments change in priority more dynamically. These updates will require careful consideration of the granularity needed to accurately reflect the changing priorities while balancing system efficiency.
+
+## 6. Use Cases and Flexibility
+
+This algorithm can be adapted to a variety of educational settings, especially where students are managing multiple assignments with varying levels of urgency and effort. By using z-scores, the algorithm accounts for the overall distribution of due dates and time worked, allowing for an optimized and adaptive prioritization of assignments.
+
+This approach provides an advanced method for prioritizing assignments based on objective metrics (due dates and time worked), ensuring that resources (e.g., student work time) are allocated efficiently. Through cumulative z-scores and time snapshots, the algorithm can dynamically adjust as new data is added, helping to maintain a balanced workload that reflects both urgency and effort needed.
