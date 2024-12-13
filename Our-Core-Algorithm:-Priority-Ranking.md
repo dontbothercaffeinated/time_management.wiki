@@ -1,3 +1,5 @@
+# Basic Overview
+
 The core functionality of the algorithm depends on a concept from Statistics called 
 
 ## Z-Scores: Comparing Two Data Points, based in different units, Together.
@@ -29,3 +31,5 @@ Every use-case can benefit from additional variables in the ranking algorithm. F
 Our roadmap has us constantly working on our core algorithm for our higher education use case. We plan on releasing a broader application in the future, allowing for the implementation of custom variables. This application will also move past the higher education branding allowing users to apply the solution to their use case without confusion.
 
 In the meantime, you can contact us if (a) you would like help adapting our basic use case to your complex needs (b) would like to talk about our algorithm to make your own implementation.
+
+# Detailed Breakdown
