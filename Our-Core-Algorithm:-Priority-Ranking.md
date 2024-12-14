@@ -38,6 +38,8 @@ The accumulated priority value (rolled over priority) doesn't require continual 
 
 Accumulated priority values are calculated every time there is a user action that impacts the calculation. This is important because these points of action are when the numbers take a different course, and the only way to preserve the level of priority and time in which the priorities were present is to lock in the progress when something changes.
 
+Any action that alters the underlying dataset of assignments and their attributes will change the z-scores. 
+
 Two different changes matter. Both of these values are present for each assignment. Each one gets its own z-score. In order to get its z-score, it considers the data set of the values for this variable for all assignments:
 - time_until_due_date: calculated as seconds until the due date is reached.
 - total_time_worked: calculated as seconds that have been worked.
