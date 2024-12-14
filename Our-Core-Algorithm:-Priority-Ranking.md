@@ -34,6 +34,17 @@ In the meantime, you can contact us if (a) you would like help adapting our basi
 
 # Detailed Breakdown
 
+The accumulated priority value (rolled over priority) doesn't require continual calculations in order to be maintained. There are two variables being used to calculate assignment priority. One of them has a value that is constantly changing, requiring no user input. Unless there is a change to a due-date or a new assignment is added, providing a new due date, we can assume that due dates are approaching at the same rate. 
+
+Accumulated priority values are calculated every time there is a user action that impacts the calculation. This is important because these points of action are when the numbers take a different course, and the only way to preserve the level of priority and time in which the priorities were present is to lock in the progress when something changes.
+
+User actions that force a value to be added to the previous accumulated priority value for each assignment in the assignment database include:
+- Adding a new assignment (time_until_due_date: adds a new date which changes the data set which changes z-scores)
+- Updating an existing assignment (time_until_due_date: changes the position of the current assignment in the curve and changes the z-scores for all other assignments)
+- Deleting an assignment (time_until_due_date: changes the z-scores by modifying the data set)
+- Logging new time worked on an assignment (total_time_worked: changes the z-scores by modifying data set and changing position in the curve) 
+- Deleting a course (time_until_due_date & total_time_worked: deletes all assignments related to the course. Same changes observed as "Deleting an assignment" but based on multiple deletions)
+
 This algorithm is designed to calculate and rank the priority of assignments based on two key data points: due dates and logged time worked, both expressed in seconds. The algorithm uses z-scores to normalize the data and determine priority, where more negative values indicate higher priority. The steps and rationale for calculating the final priority score are outlined as follows:
 
 ## 1. Understanding the Variables
