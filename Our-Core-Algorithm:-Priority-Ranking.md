@@ -51,6 +51,8 @@ User actions that force a value to be added to the previous accumulated priority
 - Logging new time worked on an assignment (total_time_worked: changes the z-scores by modifying data set and changing position in the curve) 
 - Deleting a course (time_until_due_date & total_time_worked: deletes all assignments related to the course. Same changes observed as "Deleting an assignment" but based on multiple deletions)
 
+The priority ranking is the same when it was last set and right before the next qualifying action is taken, regardless of how much time is elapsed. Thus, we store the priority rankings for each assignment each time a qualifying action is taken. That ranking is used next time a qualifying action is taken in order to get the accumulated priority for each assignment by using the past stored priority ranking with the time elapsed since the last qualifying action to get the amount of accumulated priority to add to the variable in the assignment in the assignment database. After the accumulated priority is added, a new priority ranking is stored for next time. Priority rankings represent a specific point in time, the last time a qualifying action was taken, and accumulated priority values represent the sum of many past calculations.
+
 This algorithm is designed to calculate and rank the priority of assignments based on two key data points: due dates and logged time worked, both expressed in seconds. The algorithm uses z-scores to normalize the data and determine priority, where more negative values indicate higher priority. The steps and rationale for calculating the final priority score are outlined as follows:
 
 ## 1. Understanding the Variables
